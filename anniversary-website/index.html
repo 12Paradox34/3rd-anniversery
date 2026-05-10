@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3rd Anniversary - Our Story</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;500&family=Dancing+Script:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=11">
+    <!-- GSAP for advanced scroll animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+
+<body>
+    <div id="cursor-glow"></div>
+
+    <!-- Music Player -->
+    <div id="music-controls" class="hidden">
+        <button id="music-toggle" class="icon-btn">
+            <span id="music-icon">🔇</span>
+        </button>
+        <!-- Native Audio Players for flawless cross-device playback -->
+        <audio id="main-audio"></audio>
+        <audio id="chapter-audio"></audio>
+    </div>
+
+    <!-- Interactive Question Section -->
+    <section id="question-section" class="fullscreen flex-center relative theme-phase-1">
+        <div class="glass-panel text-center relative w-full max-w-3xl px-5">
+            <h1 id="question-text" class="hero-title text-fade mb-10">Do you Love me misti dhoi?</h1>
+            <div class="buttons-container mt-10 relative h-[150px] w-full flex justify-center items-center gap-10">
+                <button id="btn-yes" class="action-btn yes-btn">Yes ❤️</button>
+                <button id="btn-no" class="action-btn no-btn">No 💔</button>
+            </div>
+        </div>
+        
+        <!-- Animations Container -->
+        <div id="animation-container" class="absolute inset-0 pointer-events-none hidden z-50 flex-center">
+            <div id="big-emoji" class="text-9xl transform scale-0">🥰</div>
+            <div id="crackers-wrapper" class="absolute inset-0"></div>
+        </div>
+
+        <!-- Audio for Crackers -->
+        <audio id="cracker-sound" src="https://actions.google.com/sounds/v1/foley/party_horn.ogg" preload="auto"></audio>
+        
+        <!-- Custom Song for Gift Box -->
+        <audio id="gift-audio" src="special-song.mp3" preload="auto"></audio>
+    </section>
+
+    <!-- Upload Section -->
+    <section id="upload-section" class="fullscreen flex-center relative hidden">
+        <div class="glass-panel">
+            <h1>Our Story in Colours</h1>
+            <p>Upload a folder of our memories to begin.</p>
+            <div class="upload-container">
+                <input type="file" id="folder-upload" webkitdirectory directory multiple />
+                <button id="upload-btn" class="primary-btn">Select Folder</button>
+                <div id="upload-status">No folder selected</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loading/Analysis Section -->
+    <section id="loading-section" class="fullscreen flex-center hidden">
+        <div class="loader">
+            <div class="heart-pulse">❤️</div>
+            <p id="loading-text">Analyzing memories...</p>
+            <div class="progress-bar">
+                <div id="progress-fill"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Experience Section -->
+    <main id="experience" class="hidden relative theme-phase-1">
+
+        <!-- Phase 1: The Void -->
+        <section id="phase-1" class="story-section fullscreen flex-center text-center">
+            <div class="content fade-in-up">
+                <h2 class="hero-title text-fade">Zindagi chal rahi thi…</h2>
+                <h3 class="hero-subtitle delay-2">par kuch missing tha.</h3>
+            </div>
+        </section>
+
+        <!-- Phase 2: The Spark (Grayscale to Color) -->
+        <section id="phase-2" class="story-section min-h-[150vh] flex-center relative">
+            <div class="sticky-container w-full h-screen flex-center overflow-hidden">
+                <div class="image-reveal-wrapper w-full h-full absolute inset-0">
+                    <img id="img-spark" src="" class="fullscreen-img grayscale-mode" alt="First Color">
+                    <div class="overlay-gradient"></div>
+                </div>
+                <div class="content relative z-10 text-center w-full max-w-5xl px-5">
+                    <p id="typing-text-1" class="cinematic-quote text-light"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phase Journey (The Pathway) -->
+        <section id="phase-journey" class="story-section min-h-[200vh] relative py-20 pb-40">
+            <div class="content max-w-4xl m-auto text-center px-5 z-10 relative">
+                <h2 class="section-heading mb-20 glow-text-warm">Our Journey</h2>
+
+                <div class="pathway-container">
+                    <div class="path-line"></div>
+
+                    <div class="waypoint-item left-side">
+                        <div class="waypoint-dot" data-chapter="0"></div>
+                        <div class="waypoint-label">Chapter 1: The Spark</div>
+                    </div>
+
+                    <div class="waypoint-item right-side">
+                        <div class="waypoint-dot" data-chapter="1"></div>
+                        <div class="waypoint-label">Chapter 2: Becoming 'Us'</div>
+                    </div>
+
+                    <div class="waypoint-item left-side">
+                        <div class="waypoint-dot" data-chapter="2"></div>
+                        <div class="waypoint-label">Chapter 3: The Crazy Times</div>
+                    </div>
+
+                    <div class="waypoint-item right-side">
+                        <div class="waypoint-dot" data-chapter="3"></div>
+                        <div class="waypoint-label">Chapter 4: Standing Strong</div>
+                    </div>
+                </div>
+
+                <p class="mt-32 text-2xl italic opacity-80 text-fade">Click on the chapters to relive our best moments.
+                </p>
+            </div>
+        </section>
+
+        <!-- Phase 4: Our Memories (Animated Collage) -->
+        <section id="phase-4" class="story-section min-h-[150vh] relative py-20 overflow-hidden">
+            <div class="content max-w-6xl m-auto text-center px-5 z-20 relative">
+                <h2 class="section-heading mb-10 glow-text-warm fade-in-up">Every Picture, A Thousand Words</h2>
+                <p class="text-xl italic opacity-80 mb-20 fade-in-up delay-1">The moments we captured along the way...
+                </p>
+            </div>
+
+            <!-- Dynamic Collage Container -->
+            <div id="collage-container" class="collage-wrapper absolute inset-0 z-10 pointer-events-none">
+                <!-- Images will be injected here via app.js -->
+            </div>
+        </section>
+
+        <!-- Phase 5: The Promise & Letter -->
+        <section id="phase-5" class="story-section min-h-[100vh] flex-center relative">
+            <div class="letter-container z-10 p-10 max-w-4xl text-center">
+                <p class="letter-line delay-1">Sach kahun… mujhe nahi pata future kya hai…</p>
+                <p class="letter-line delay-2">par itna pata hai…</p>
+                <p class="letter-line delay-3">ki jo bhi hoga…</p>
+                <p class="letter-line delay-4 highlight-promise">main tumhare saath jeena chahta hoon.</p>
+            </div>
+        </section>
+
+        <!-- Phase 6: Time & Forever -->
+        <section id="phase-6" class="story-section min-h-[150vh] flex-center flex-col relative text-center">
+            <!-- Cinematic Background Glow -->
+            <div class="cinematic-bg-glow"></div>
+            
+            <div class="z-10 w-full max-w-5xl px-5 relative">
+                <h2 class="final-text-1 text-4xl mb-12 font-serif italic glow-text-warm">Together For</h2>
+                
+                <div class="glass-timer-container heartbeat-glow z-10 fade-in-up">
+                    <div id="live-counter" class="timer-flex">
+                        <div class="glass-card float-anim delay-1">
+                            <span id="c-years" class="card-val">00</span>
+                            <span class="card-label">Years</span>
+                        </div>
+                        <div class="glass-card float-anim delay-2">
+                            <span id="c-months" class="card-val">00</span>
+                            <span class="card-label">Months</span>
+                        </div>
+                        <div class="glass-card float-anim delay-3">
+                            <span id="c-days" class="card-val">00</span>
+                            <span class="card-label">Days</span>
+                        </div>
+                        <div class="glass-card float-anim delay-4">
+                            <span id="c-hours" class="card-val">00</span>
+                            <span class="card-label">Hours</span>
+                        </div>
+                        <div class="glass-card float-anim delay-5">
+                            <span id="c-mins" class="card-val">00</span>
+                            <span class="card-label">Minutes</span>
+                        </div>
+                        <div class="glass-card float-anim delay-6">
+                            <span id="c-secs" class="card-val">00</span>
+                            <span class="card-label">Seconds</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Eye-catching Sparkle Divider -->
+                <div class="sparkle-divider z-10">
+                    <div class="shooting-star"></div>
+                </div>
+
+                <div class="z-10 final-message-block">
+                    <p class="final-text-1 text-2xl mb-4 opacity-80 cinematic-fade">Us din ek colour maanga tha…</p>
+                    <h1 class="final-text-2 text-6xl md:text-8xl font-bold bg-clip-text cinematic-fade">Aaj poori zindagi mil gayi.</h1>
+                    
+                    <div class="glowing-heart-pulse mt-16 text-6xl shadow-glow">❤️</div>
+                    <!-- Dynamic Anniversary Message -->
+                    <h2 id="dynamic-anniversary-msg" class="anniversary-wish mt-10 text-4xl lg:text-5xl cinematic-fade">Forever With You ❤️</h2>
+                    
+                    <!-- Interactive Gift Box -->
+                    <div id="gift-container" class="mt-20 relative flex-col flex-center cinematic-fade delay-3">
+                        <div id="gift-box" class="text-7xl cursor-pointer transform transition-transform duration-300 hover:scale-110">🎁</div>
+                        <h2 id="gift-message" class="mt-10 text-5xl md:text-8xl text-center hidden font-bold text-fade glow-text-warm bg-clip-text">Happy 3rd year anniversery Misti Dhoi</h2>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Chapter Modal overlay -->
+        <div id="chapter-modal" class="hidden">
+            <div class="modal-backdrop"></div>
+            <div class="modal-card">
+                <button id="close-modal" class="icon-btn close-btn">✕</button>
+                <div class="modal-img-wrapper">
+                    <img id="modal-img" src="" alt="Chapter Memory">
+                </div>
+                <div class="modal-content">
+                    <h2 id="modal-title" class="mb-4"></h2>
+                    <h3 class="modal-subtitle italic mb-6">The best part:</h3>
+                    <p id="modal-desc" class="modal-text"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- The Photo Modal overlay (for collage zoom) -->
+        <div id="photo-modal" class="hidden">
+            <div class="modal-backdrop" id="photo-backdrop"></div>
+            <div class="photo-modal-card">
+                <button id="close-photo-modal" class="icon-btn close-btn" style="top: 30px; right: 30px; background: rgba(255,100,150,0.8);">✕</button>
+                <img id="photo-modal-img" src="" alt="Zoomed Memory">
+            </div>
+        </div>
+
+    </main>
+
+    <script src="app.js?v=17"></script>
+</body>
+
+</html>
